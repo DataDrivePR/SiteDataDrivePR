@@ -3,6 +3,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+  (function () {
+    var EXEC = 'URL_EXEC';
+    if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger/i.test(navigator.userAgent)) {
+      location.replace(EXEC);
+    }
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DataDrivePR – Outils et bases de données sur mesure pour PME, TPE et indépendants</title>
 <meta name="description" content="Automatisations, bases de données, facturation et applications web sur mesure dans Google Workspace, pour indépendants, TPE et PME. Un seul interlocuteur, du premier échange à la formation.">
