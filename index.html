@@ -1,16 +1,7 @@
 <!DOCTYPE html>
-<!-- mise à jour -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>
-  (function () {
-    var EXEC = 'https://script.google.com/macros/s/AKfycbznvTlsmfkjLMIyHsFxy1bIfLBJ3HL_f7H8Uwld6qIH9EVc0wp8hB2FIaRfUdoQzlEvGQ/exec';
-    if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger/i.test(navigator.userAgent)) {
-      location.replace(EXEC);
-    }
-  })();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DataDrivePR – Outils et bases de données sur mesure pour PME, TPE et indépendants</title>
 <meta name="description" content="Automatisations, bases de données, facturation et applications web sur mesure dans Google Workspace, pour indépendants, TPE et PME. Un seul interlocuteur, du premier échange à la formation.">
@@ -52,10 +43,53 @@
 <style>
   html,body{margin:0;height:100%;background:#F5F5F5}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+
+  /* Écran affiché dans les navigateurs intégrés (Facebook, Instagram, Messenger) */
+  #iab{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:#F5F5F5;font-family:Arial,sans-serif;color:#1E3A40;text-align:center}
+  #iab[hidden]{display:none}
+  .iab-box{max-width:340px;display:grid;gap:16px}
+  .iab-t{font-weight:700;font-size:1.5rem;margin:0}
+  .iab-box p{margin:0;line-height:1.5}
+  .iab-btn{display:block;background:#1E3A40;color:#F5F5F5;text-decoration:none;font-weight:700;padding:15px 20px;border-radius:8px}
+  .iab-help{font-size:.9rem;color:#4b6268}
+  .iab-contact a{color:#1E3A40;font-weight:700}
 </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/a/macros/datadrivepr.com/s/AKfycbznvTlsmfkjLMIyHsFxy1bIfLBJ3HL_f7H8Uwld6qIH9EVc0wp8hB2FIaRfUdoQzlEvGQ/exec" title="DataDrivePR" allow="clipboard-write"></iframe>
+  <div id="iab" hidden>
+    <div class="iab-box">
+      <p class="iab-t">DataDrivePR</p>
+      <p>Le navigateur de Facebook ne peut pas afficher notre site.</p>
+      <a class="iab-btn" id="iab-open" href="https://datadrivepr.com/">Ouvrir dans mon navigateur</a>
+      <p class="iab-help">Si rien ne se passe : touchez <b>⋯</b> en haut à droite, puis <b>« Ouvrir dans le navigateur »</b>.</p>
+      <p class="iab-contact">Ou contactez-nous directement :<br><a href="tel:+33782441874">07 82 44 18 74</a><br><a href="mailto:contact@datadrivepr.com">contact@datadrivepr.com</a></p>
+    </div>
+  </div>
+
+  <iframe id="site" src="https://script.google.com/a/macros/datadrivepr.com/s/AKfycbznvTlsmfkjLMIyHsFxy1bIfLBJ3HL_f7H8Uwld6qIH9EVc0wp8hB2FIaRfUdoQzlEvGQ/exec" title="DataDrivePR" allow="clipboard-write"></iframe>
   <noscript><a href="https://script.google.com/a/macros/datadrivepr.com/s/AKfycbznvTlsmfkjLMIyHsFxy1bIfLBJ3HL_f7H8Uwld6qIH9EVc0wp8hB2FIaRfUdoQzlEvGQ/exec">Accéder au site DataDrivePR</a></noscript>
+
+  <script>
+  (function () {
+    var ua = navigator.userAgent;
+    // Uniquement dans les navigateurs intégrés de Facebook, Instagram et Messenger
+    if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger/i.test(ua)) return;
+
+    var site = document.getElementById('site');
+    if (site) site.remove();
+    document.getElementById('iab').hidden = false;
+    var btn = document.getElementById('iab-open');
+
+    if (/Android/i.test(ua)) {
+      // Android : demande à Chrome d'ouvrir le site (automatique + bouton)
+      var intent = 'intent://datadrivepr.com/#Intent;scheme=https;package=com.android.chrome;end';
+      btn.href = intent;
+      location.href = intent;
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      // iPhone : tentative d'ouverture dans Safari au clic sur le bouton
+      btn.href = 'x-safari-https://datadrivepr.com/';
+    }
+  })();
+  </script>
 </body>
 </html>
