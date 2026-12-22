@@ -1,37 +1,109 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DataDrivePR – Outils et bases de données sur mesure pour PME, TPE et indépendants</title>
-<meta name="description" content="Automatisations, bases de données, facturation et applications web sur mesure dans Google Workspace, pour indépendants, TPE et PME. Un seul interlocuteur, du premier échange à la formation.">
-<link rel="canonical" href="https://datadrivepr.com/">
-<link rel="icon" type="image/png" href="/favicon.png">
-<style>
-  html,body{margin:0;height:100%;background:#F5F5F5;font-family:Arial,sans-serif;color:#1E3A40}
-  #ld{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
-  #ld a{color:#1E3A40;font-weight:700}
-</style>
-</head>
-<body>
-  <div id="ld"><p>Chargement…</p></div>
-  <script>
-  (function () {
-    var SRC = 'https://script.google.com/macros/s/AKfycbznvTlsmfkjLMIyHsFxy1bIfLBJ3HL_f7H8Uwld6qIH9EVc0wp8hB2FIaRfUdoQzlEvGQ/exec?format=raw';
-    fetch(SRC)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (html) {
-        // Remplace cette page par votre site, sans cadre
-        document.open(); document.write(html); document.close();
-      })
-      .catch(function () {
-        document.getElementById('ld').innerHTML =
-          '<div><p><b>DataDrivePR</b></p><p>Le site est momentanément indisponible.</p>' +
-          '<p><a href="tel:+33782441874">07 82 44 18 74</a><br>' +
-          '<a href="mailto:contact@datadrivepr.com">contact@datadrivepr.com</a></p></div>';
-      });
-  })();
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>DataDrivePR – Outils et bases de données sur mesure pour PME, TPE et indépendants</title>
+  <meta name="description" content="Automatisations, bases de données, facturation et applications web sur mesure dans Google Workspace, pour indépendants, TPE et PME. Un seul interlocuteur, du premier échange à la formation.">
+  <link rel="canonical" href="https://datadrivepr.com/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Aperçu lors d'un partage (Facebook, LinkedIn, WhatsApp…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://datadrivepr.com/">
+  <meta property="og:title" content="DataDrivePR – Vos données, nos solutions">
+  <meta property="og:description" content="Outils sur mesure dans Google Workspace pour indépendants, TPE et PME.">
+  <meta property="og:image" content="https://datadrivepr.com/favicon.png">
+
+  <!-- Fiche entreprise lisible par Google -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "DataDrivePR",
+      "url": "https://datadrivepr.com/",
+      "logo": "https://datadrivepr.com/favicon.png",
+      "email": "contact@datadrivepr.com",
+      "telephone": "+33782441874",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "33 avenue Philippe Auguste",
+        "postalCode": "75011",
+        "addressLocality": "Paris",
+        "addressCountry": "FR"
+      },
+      "areaServed": "FR",
+      "description": "Outils sur mesure dans Google Workspace pour indépendants, TPE et PME."
+    }
   </script>
-  <noscript><p>Activez JavaScript pour afficher le site, ou contactez-nous au 07 82 44 18 74.</p></noscript>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #F5F5F5;
+      font-family: Arial, sans-serif;
+      color: #1E3A40;
+    }
+
+    #ld {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #ld a {
+      color: #1E3A40;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="ld">
+    <p>Chargement…</p>
+  </div>
+
+  <script>
+    (function () {
+      var SRC = 'https://script.google.com/macros/s/AKfycbznvTlsmfkjLMIyHsFxy1bIfLBJ3HL_f7H8Uwld6qIH9EVc0wp8hB2FIaRfUdoQzlEvGQ/exec?format=raw';
+
+      fetch(SRC)
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        })
+        .then(function (html) {
+          // Remplace cette page par votre site, sans cadre
+          document.open();
+          document.write(html);
+          document.close();
+        })
+        .catch(function () {
+          // Message de secours si Apps Script ne répond pas
+          document.getElementById('ld').innerHTML =
+            '<div>' +
+              '<p><b>DataDrivePR</b></p>' +
+              '<p>Le site est momentanément indisponible.</p>' +
+              '<p>' +
+                '<a href="tel:+33782441874">07 82 44 18 74</a><br>' +
+                '<a href="mailto:contact@datadrivepr.com">contact@datadrivepr.com</a>' +
+              '</p>' +
+            '</div>';
+        });
+    })();
+  </script>
+
+  <noscript>
+    <p>Activez JavaScript pour afficher le site, ou contactez-nous au 07 82 44 18 74.</p>
+  </noscript>
 </body>
 </html>
